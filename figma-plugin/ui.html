@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>UX Design to Figma Creator</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #ffffff;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #0d99ff;
+            text-align: center;
+        }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #e1e5e9;
+            border-radius: 8px;
+            background: #fafbfc;
+        }
+
+        .file-input {
+            margin-bottom: 15px;
+        }
+
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        button {
+            background: #0d99ff;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background: #0b7dd8;
+        }
+
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .preview {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .preview-item {
+            margin-bottom: 5px;
+        }
+
+        .preview-label {
+            font-weight: 500;
+            color: #666;
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .status.success {
+            background: #d1fadf;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .status.error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .status.info {
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+
+        .progress {
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #e5e7eb;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #0d99ff;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .instructions {
+            font-size: 12px;
+            color: #666;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .instructions ol {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>UX Design to Figma Creator</h1>
+
+        <div class="section">
+            <div class="file-input">
+                <label for="spec-file">Design Specifications JSON:</label>
+                <input type="file" id="spec-file" accept=".json">
+            </div>
+
+            <button id="load-btn" disabled>Load Specifications</button>
+        </div>
+
+        <div class="section" id="preview-section" style="display: none;">
+            <h3>Preview</h3>
+            <div class="preview" id="preview-content">
+                <!-- Preview content will be inserted here -->
+            </div>
+            <button id="create-btn">Create Figma File</button>
+        </div>
+
+        <div class="progress" id="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="status info" id="progress-text">Initializing...</div>
+        </div>
+
+        <div class="status" id="status-message" style="display: none;"></div>
+
+        <div class="instructions">
+            <h4>How to use:</h4>
+            <ol>
+                <li>Run the Python automation to generate design specs</li>
+                <li>Select the generated JSON file above</li>
+                <li>Click "Load Specifications" to preview</li>
+                <li>Click "Create Figma File" to build your design</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        let specsData = null;
+
+        // DOM elements
+        const fileInput = document.getElementById('spec-file');
+        const loadBtn = document.getElementById('load-btn');
+        const previewSection = document.getElementById('preview-section');
+        const previewContent = document.getElementById('preview-content');
+        const createBtn = document.getElementById('create-btn');
+        const progressSection = document.getElementById('progress-section');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const statusMessage = document.getElementById('status-message');
+
+        // Enable load button when file is selected
+        fileInput.addEventListener('change', function() {
+            loadBtn.disabled = !this.files || this.files.length === 0;
+        });
+
+        // Load specifications from file
+        loadBtn.addEventListener('click', async function() {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            try {
+                const text = await file.text();
+                specsData = JSON.parse(text);
+
+                // Show preview
+                showPreview(specsData);
+                previewSection.style.display = 'block';
+                statusMessage.style.display = 'none';
+
+                // Send load-specs message to plugin
+                parent.postMessage({
+                    pluginMessage: {
+                        type: 'load-specs',
+                        data: specsData
+                    }
+                }, '*');
+
+            } catch (error) {
+                showStatus('Failed to load specifications: ' + error.message, 'error');
+            }
+        });
+
+        // Create Figma file
+        createBtn.addEventListener('click', function() {
+            if (!specsData) return;
+
+            progressSection.style.display = 'block';
+            createBtn.disabled = true;
+
+            // Send message to plugin code
+            parent.postMessage({
+                pluginMessage: {
+                    type: 'create-file',
+                    data: specsData
+                }
+            }, '*');
+        });
+
+        // Show specifications preview
+        function showPreview(data) {
+            previewContent.innerHTML = `
+                <div class="preview-item"><span class="preview-label">Project:</span> ${data.projectName || 'Unknown'}</div>
+                <div class="preview-item"><span class="preview-label">Colors:</span> ${data.colors ? data.colors.length : 0}</div>
+                <div class="preview-item"><span class="preview-label">Typography:</span> ${data.typography ? data.typography.length : 0}</div>
+                <div class="preview-item"><span class="preview-label">Components:</span> ${data.components ? data.components.length : 0}</div>
+                <div class="preview-item"><span class="preview-label">Pages:</span> ${data.pages ? data.pages.length : 0}</div>
+            `;
+        }
+
+        // Show status message
+        function showStatus(message, type = 'info') {
+            statusMessage.textContent = message;
+            statusMessage.className = `status ${type}`;
+            statusMessage.style.display = 'block';
+        }
+
+        // Handle messages from plugin code
+        window.onmessage = function(event) {
+            const message = event.data.pluginMessage;
+            if (!message) return;
+
+            switch (message.type) {
+                case 'specs-loaded':
+                    showStatus('Specifications loaded successfully!', 'success');
+                    break;
+
+                case 'progress':
+                    progressText.textContent = message.message;
+                    // Update progress bar (simplified)
+                    const progressSteps = ['Creating color variables...', 'Creating typography styles...', 'Creating components...', 'Creating pages and layouts...'];
+                    const currentStep = progressSteps.indexOf(message.message);
+                    if (currentStep >= 0) {
+                        const progress = ((currentStep + 1) / progressSteps.length) * 100;
+                        progressFill.style.width = progress + '%';
+                    }
+                    break;
+
+                case 'success':
+                    progressSection.style.display = 'none';
+                    showStatus(message.message, 'success');
+                    createBtn.disabled = false;
+                    break;
+
+                case 'error':
+                    progressSection.style.display = 'none';
+                    showStatus(message.message, 'error');
+                    createBtn.disabled = false;
+                    break;
+            }
+        };
+    </script>
+</body>
+</html>

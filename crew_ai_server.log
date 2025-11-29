@@ -1,0 +1,35 @@
+2025-11-29 10:04:09,748 - mcp_crew_ai - INFO - Starting MCP Crew AI server with:
+2025-11-29 10:04:09,748 - mcp_crew_ai - INFO - - Agents file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/agents.yaml
+2025-11-29 10:04:09,748 - mcp_crew_ai - INFO - - Tasks file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/tasks.yaml
+2025-11-29 10:04:09,748 - mcp_crew_ai - INFO - - Topic: Artificial Intelligence
+2025-11-29 10:04:09,748 - mcp_crew_ai - INFO - - Process type: sequential
+2025-11-29 10:04:09,748 - mcp_crew_ai - INFO - Executing: mcp dev /Users/swami/.cache/uv/archive-v0/ouXh3D3adA-GmYdVSYt6v/lib/python3.11/site-packages/mcp_crew_ai/server.py
+2025-11-29 10:04:15,249 - mcp_crew_ai_server - INFO - Starting Crew AI Server
+2025-11-29 10:04:24,595 - mcp_crew_ai - INFO - Starting MCP Crew AI server with:
+2025-11-29 10:04:24,595 - mcp_crew_ai - INFO - - Agents file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/agents.yaml
+2025-11-29 10:04:24,595 - mcp_crew_ai - INFO - - Tasks file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/tasks.yaml
+2025-11-29 10:04:24,595 - mcp_crew_ai - INFO - - Topic: Artificial Intelligence
+2025-11-29 10:04:24,595 - mcp_crew_ai - INFO - - Process type: sequential
+2025-11-29 10:04:24,595 - mcp_crew_ai - INFO - Executing: mcp dev /Users/swami/.cache/uv/archive-v0/ouXh3D3adA-GmYdVSYt6v/lib/python3.11/site-packages/mcp_crew_ai/server.py
+2025-11-29 10:04:25,288 - mcp_crew_ai_server - INFO - Starting Crew AI Server
+2025-11-29 10:04:27,565 - mcp_crew_ai - INFO - Starting MCP Crew AI server with:
+2025-11-29 10:04:27,566 - mcp_crew_ai - INFO - - Agents file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/agents.yaml
+2025-11-29 10:04:27,566 - mcp_crew_ai - INFO - - Tasks file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/tasks.yaml
+2025-11-29 10:04:27,566 - mcp_crew_ai - INFO - - Topic: Artificial Intelligence
+2025-11-29 10:04:27,566 - mcp_crew_ai - INFO - - Process type: sequential
+2025-11-29 10:04:27,566 - mcp_crew_ai - INFO - Executing: mcp dev /Users/swami/.cache/uv/archive-v0/ouXh3D3adA-GmYdVSYt6v/lib/python3.11/site-packages/mcp_crew_ai/server.py
+2025-11-29 10:04:28,093 - mcp_crew_ai_server - INFO - Starting Crew AI Server
+2025-11-29 10:04:52,717 - mcp_crew_ai - INFO - Starting MCP Crew AI server with:
+2025-11-29 10:04:52,717 - mcp_crew_ai - INFO - - Agents file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/agents.yaml
+2025-11-29 10:04:52,717 - mcp_crew_ai - INFO - - Tasks file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/tasks.yaml
+2025-11-29 10:04:52,717 - mcp_crew_ai - INFO - - Topic: Artificial Intelligence
+2025-11-29 10:04:52,717 - mcp_crew_ai - INFO - - Process type: sequential
+2025-11-29 10:04:52,717 - mcp_crew_ai - INFO - Executing: mcp dev /Users/swami/.cache/uv/archive-v0/ouXh3D3adA-GmYdVSYt6v/lib/python3.11/site-packages/mcp_crew_ai/server.py
+2025-11-29 10:04:53,516 - mcp_crew_ai_server - INFO - Starting Crew AI Server
+2025-11-29 10:05:41,099 - mcp_crew_ai - INFO - Starting MCP Crew AI server with:
+2025-11-29 10:05:41,099 - mcp_crew_ai - INFO - - Agents file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/agents.yaml
+2025-11-29 10:05:41,099 - mcp_crew_ai - INFO - - Tasks file: /Users/swami/Downloads/ux_design_to_figma_file_creator_v1_crewai-project/src/ux_design_to_figma_file_creator/config/tasks.yaml
+2025-11-29 10:05:41,100 - mcp_crew_ai - INFO - - Topic: Artificial Intelligence
+2025-11-29 10:05:41,100 - mcp_crew_ai - INFO - - Process type: sequential
+2025-11-29 10:05:41,100 - mcp_crew_ai - INFO - Executing: mcp dev /Users/swami/.cache/uv/archive-v0/ouXh3D3adA-GmYdVSYt6v/lib/python3.11/site-packages/mcp_crew_ai/server.py
+2025-11-29 10:05:41,867 - mcp_crew_ai_server - INFO - Starting Crew AI Server

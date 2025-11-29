@@ -1,0 +1,42 @@
+---
+conduct_ux_research:
+  description: Conduct comprehensive user research for {project_name} in the {industry}
+    domain. Research target audience, analyze competitors, identify user pain points,
+    and gather insights about user behaviors and preferences. Include analysis of
+    similar products and best practices in the industry.
+  expected_output: 'A detailed UX research report including: user personas (3-5 primary
+    personas), competitive analysis of top 5 competitors, user journey maps, pain
+    points analysis, and key insights that will inform the design strategy. Format
+    as markdown with clear sections and actionable recommendations.'
+  agent: ux_research_specialist
+design_information_architecture:
+  description: Based on the user research findings, create a comprehensive information
+    architecture for {project_name}. Design the site map, user flows, content hierarchy,
+    navigation structure, and organize information to meet user needs and business
+    goals.
+  expected_output: 'Complete information architecture deliverable including: site
+    map with page hierarchy, 3-5 key user flows, content strategy framework, navigation
+    structure, taxonomy and labeling system, and wireframe layouts for main pages.
+    Present in markdown format with clear diagrams and explanations.'
+  agent: information_architecture_designer
+  context:
+  - conduct_ux_research
+create_design_specifications:
+  description: 'Create simple, actionable design specifications for {project_name}
+    based on the UX research and information architecture. Focus on core design elements
+    that can be implemented in Figma: color palette, typography, key components, and
+    page layouts.'
+  expected_output: 'Concise design specifications including: 1) Color palette (5-7
+    colors with hex codes), 2) Typography system (2-3 font families with sizes), 3)
+    Key UI components (buttons, cards, navigation), 4) Layout structure for main pages.
+    Keep it simple and implementable.'
+  agent: ui_ux_design_strategist
+  context:
+  - conduct_ux_research
+  - design_information_architecture
+create_figma_file:
+  description: 'Generate a structured JSON specification file for the Figma plugin and validate the Figma access token. Use FigmaPluginSpecGenerator to create figma_plugin_specs.json at output/figma_plugin_specs.json with colors, typography, components, and pages. Use FigmaAPITool to validate the token. Instruct the user to load the JSON in the Figma plugin and create the file via the Plugin API inside Figma Desktop.'
+  expected_output: 'A JSON specification file at output/figma_plugin_specs.json containing: 1) Color palette with hex codes, 2) Typography system specifications, 3) Component definitions, 4) Page layouts and structure. Token validation confirmation. Instructions for user to run the Figma plugin with the generated specs to create the actual Figma file.'
+  agent: ui_ux_design_strategist
+  context:
+  - create_design_specifications

@@ -1,0 +1,23 @@
+{
+  "name": "ux-design-to-figma-plugin",
+  "version": "1.0.0",
+  "description": "Figma plugin for creating design files from UX specifications",
+  "main": "code.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.84.0",
+    "typescript": "^5.0.0"
+  },
+  "keywords": [
+    "figma",
+    "plugin",
+    "ux",
+    "design",
+    "automation"
+  ],
+  "author": "UX Design to Figma Creator",
+  "license": "MIT"
+}
